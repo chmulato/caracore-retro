@@ -8,7 +8,7 @@
     <copyright><![CDATA[© Cara Core Informática. Todos os direitos reservados.]]></copyright>
     <managingEditor>suporte@caracore.com.br (Christian Mulato)</managingEditor>
     <webMaster>suporte@caracore.com.br (Christian Mulato)</webMaster>
-    <lastBuildDate>Wed, 15 Sep 2027 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 22 Sep 2027 12:00:00 +0000</lastBuildDate>
     <category><![CDATA[Tecnologia]]></category>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>Cara Core RSS generator</generator>
@@ -18,6 +18,28 @@
       <title><![CDATA[Artigos Retrô — Cara Core Informática]]></title>
       <link>https://retro.caracore.com.br/</link>
     </image>
+
+    <item>
+      <title><![CDATA[Quatro cores na parede: como um celular conta o tempo de uma mesa sem mandar nada para a nuvem]]></title>
+      <link>https://retro.caracore.com.br/articles/2027_09_22_article_150.html</link>
+      <guid isPermaLink="true">https://retro.caracore.com.br/articles/2027_09_22_article_150.html</guid>
+      <description><![CDATA[O CaraCore Eco lê pulseiras e etiquetas por Bluetooth dentro da loja, calcula o tempo de permanência por zona e mostra verde, amarelo, vermelho ou cinza. Como a conta é feita, o que ela se recusa a afirmar e por que ainda não há botão de download.]]></description>
+      <dc:creator><![CDATA[Christian Mulato]]></dc:creator>
+      <pubDate>Wed, 22 Sep 2027 12:00:00 +0000</pubDate>
+      <category><![CDATA[Tecnologia]]></category>
+      <category><![CDATA[Cara Core Eco]]></category>
+      <category><![CDATA[Software Local]]></category>
+      <category><![CDATA[Bluetooth]]></category>
+      <category><![CDATA[Presenca Local]]></category>
+      <category><![CDATA[Tempo De Permanencia]]></category>
+      <category><![CDATA[Painel De Quatro Cores]]></category>
+      <category><![CDATA[Sem Nuvem]]></category>
+      <category><![CDATA[Pequeno Negocio]]></category>
+      <enclosure url="https://retro.caracore.com.br/articles/assets/img/2027_09_22_article_150_01.png" length="3280139" type="image/png" />
+      <media:content url="https://retro.caracore.com.br/articles/assets/img/2027_09_22_article_150_01.png" medium="image" type="image/png" width="1792" height="1024">
+        <media:thumbnail url="https://retro.caracore.com.br/articles/assets/img/2027_09_22_article_150_01.png" width="1792" height="1024" />
+      </media:content>
+    </item>
 
     <item>
       <title><![CDATA[O que tem dentro da caixa: como saber o que um sistema faz no dia em que você instala]]></title>

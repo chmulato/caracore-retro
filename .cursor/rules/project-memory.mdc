@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Memória — caracore-retro (Artigos Retrô)
 
-**Atualizado:** 2026-11-24
+**Atualizado:** 2026-11-28
 
 ## Facebook — automação cortada em 24/11/2026
 
@@ -54,9 +54,9 @@ alwaysApply: true
 
 - **Tempo de leitura:** bloco `.note` (~8 min nos artigos técnicos recentes)
 - **Estilo dos artigos:** `assets/css/articles.css` + `temporada-i.css` · `quote-box`, `insight`, `note`
-- **Capa no artigo:** `<picture class="article-hero">` — `<source type="image/webp" media="(max-width: 680px)" srcset="..._01_720.webp">`, `<source type="image/webp" srcset="..._01_1600.webp">` e `<img src="..._01.png">` de reserva. Os 149 artigos usam este padrão; nenhum usa `<img>` com `float:right` (medido em 21/11/2026)
+- **Capa no artigo:** `<picture class="article-hero">` — `<source type="image/webp" media="(max-width: 680px)" srcset="..._01_720.webp">`, `<source type="image/webp" srcset="..._01_1600.webp">` e `<img src="..._01.png">` de reserva. Os 150 artigos usam este padrão; nenhum usa `<img>` com `float:right` (recontado em 28/11/2026: 150 `<picture class="article-hero">`, 0 `float:right`)
 - **Prompt IA:** gerar PNG 16:9; exibir inline no frame acima; `og:image`, `twitter:image` e RSS usam o mesmo PNG
-- **Total de artigos:** 149 artigos catalogados (2024–2027; mantendo visíveis artigos do calendário editorial futuro)
+- **Total de artigos:** 150 artigos catalogados (2024–2027; mantendo visíveis artigos do calendário editorial futuro)
 
 ## Categorias Visuais da Revista
 
@@ -66,6 +66,15 @@ alwaysApply: true
 4. **Circuito:** educação técnica, formação profissional, oficinas práticas, lógica, Python.
 5. **Mineração e ETE:** química industrial, processos, tratamento de efluentes, terras raras, Minerador 4.0.
 6. *(Fallback)* **Tecnologia:** engenharia de software geral, ferramentas, infraestrutura.
+
+## Artigos Recentes — Setembro/2027
+
+### Artigo 150 (22/09/2027) — Quatro cores na parede
+- **Ficheiro:** `2027_09_22_article_150.html`
+- **Tema:** CaraCore Eco — leitura de presença por Bluetooth dentro da loja, por objeto/mesa/comanda cadastrado (nunca por pessoa), tempo de permanência por zona e painel verde/amarelo/vermelho/cinza, com uma cor reservada para o que não foi lido. Redação em linguagem de gestor, sem jargão de engenharia, rótulo `~6 minutos` (medida pela régua da casa: `<h1>` → «Contato e Links», 200 palavras/min). Processamento todo na máquina da loja; a internet entra só na pergunta «existe versão nova?» e o Eco não envia SMS, não notifica cliente nem manda registro para fora da loja.
+- **Estado honesto:** descrito como projeto e engenharia, não como lançamento — `caracore-eco` (`df6f30b`) tem 33 classes de domínio, 66 verificações de bancada e 43 testes JUnit, **zero etiquetas, zero releases** e `.../releases/eco/latest.json` respondendo 404. Sem botão de download.
+- **Capa:** `2027_09_22_article_150_01.png` (1792×1024) + prompt `assets/prompts/2027_09_22_article_150.txt`
+- **Ponteiro de portfólio:** CSO Gestão de Frotas (em produção desde 06/10/2026) e CSO Transporte (alvo conjunto 08/11/2028) — nenhum dos dois como pré-requisito do Eco.
 
 ## Artigos Recentes — Agosto/2027
 
