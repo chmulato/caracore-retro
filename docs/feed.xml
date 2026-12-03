@@ -8,7 +8,7 @@
     <copyright><![CDATA[© Cara Core Informática. Todos os direitos reservados.]]></copyright>
     <managingEditor>suporte@caracore.com.br (Christian Mulato)</managingEditor>
     <webMaster>suporte@caracore.com.br (Christian Mulato)</webMaster>
-    <lastBuildDate>Wed, 22 Sep 2027 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 30 Sep 2027 12:00:00 +0000</lastBuildDate>
     <category><![CDATA[Tecnologia]]></category>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>Cara Core RSS generator</generator>
@@ -18,6 +18,30 @@
       <title><![CDATA[Artigos Retrô — Cara Core Informática]]></title>
       <link>https://retro.caracore.com.br/</link>
     </image>
+
+    <item>
+      <title><![CDATA[A casa tem três mascotes: como separar gavetas, linhas e portas para um não responder pelo outro]]></title>
+      <link>https://retro.caracore.com.br/articles/2027_09_30_article_151.html</link>
+      <guid isPermaLink="true">https://retro.caracore.com.br/articles/2027_09_30_article_151.html</guid>
+      <description><![CDATA[Gaspar, Gasparzinho e Eco moram na mesma casa e em gavetas diferentes: cada um com seu pacote, seu canal local e sua prova própria. O que a disciplina de bancada, do Z80 ao Bluetooth, ensina sobre separar lote, linha e porta.]]></description>
+      <dc:creator><![CDATA[Christian Mulato]]></dc:creator>
+      <pubDate>Thu, 30 Sep 2027 12:00:00 +0000</pubDate>
+      <category><![CDATA[Tecnologia]]></category>
+      <category><![CDATA[Gaspar]]></category>
+      <category><![CDATA[Gasparzinho]]></category>
+      <category><![CDATA[Cara Core Eco]]></category>
+      <category><![CDATA[Software Local]]></category>
+      <category><![CDATA[Disciplina De Bancada]]></category>
+      <category><![CDATA[Organizacao De Lote]]></category>
+      <category><![CDATA[Quebra De Linha]]></category>
+      <category><![CDATA[Porta Local]]></category>
+      <category><![CDATA[Emulator Isolado]]></category>
+      <category><![CDATA[Pequenos Negocios]]></category>
+      <enclosure url="https://retro.caracore.com.br/articles/assets/img/2027_09_30_article_151_01.png" length="2917265" type="image/png" />
+      <media:content url="https://retro.caracore.com.br/articles/assets/img/2027_09_30_article_151_01.png" medium="image" type="image/png" width="1792" height="1024">
+        <media:thumbnail url="https://retro.caracore.com.br/articles/assets/img/2027_09_30_article_151_01.png" width="1792" height="1024" />
+      </media:content>
+    </item>
 
     <item>
       <title><![CDATA[Quatro cores na parede: como um celular conta o tempo de uma mesa sem mandar nada para a nuvem]]></title>
