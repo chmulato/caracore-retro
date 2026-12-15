@@ -8,7 +8,7 @@
     <copyright><![CDATA[© Cara Core Informática. Todos os direitos reservados.]]></copyright>
     <managingEditor>suporte@caracore.com.br (Christian Mulato)</managingEditor>
     <webMaster>suporte@caracore.com.br (Christian Mulato)</webMaster>
-    <lastBuildDate>Thu, 30 Sep 2027 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 07 Oct 2027 12:00:00 +0000</lastBuildDate>
     <category><![CDATA[Tecnologia]]></category>
     <docs>https://www.rssboard.org/rss-specification</docs>
     <generator>Cara Core RSS generator</generator>
@@ -18,6 +18,30 @@
       <title><![CDATA[Artigos Retrô — Cara Core Informática]]></title>
       <link>https://retro.caracore.com.br/</link>
     </image>
+
+    <item>
+      <title><![CDATA[A etiqueta e a plaina: o estado real do Ink Agenda e do Gaspar, medido sem pressa]]></title>
+      <link>https://retro.caracore.com.br/articles/2027_10_07_article_152.html</link>
+      <guid isPermaLink="true">https://retro.caracore.com.br/articles/2027_10_07_article_152.html</guid>
+      <description><![CDATA[Ink Agenda 2.2.1 já se instala, com equipe, perfis e mensageria dentro; a 2.3.0 tem previsão pública de 29/01/2027 e traz o plano Ink Equipe. Gaspar é o programa do computador (1.7.4) e Gasparzinho é o app do celular: os quatro estados de dois produtos pequenos, medidos sem pressa.]]></description>
+      <dc:creator><![CDATA[Christian Mulato]]></dc:creator>
+      <pubDate>Thu, 07 Oct 2027 12:00:00 +0000</pubDate>
+      <category><![CDATA[Tecnologia]]></category>
+      <category><![CDATA[Ink Agenda]]></category>
+      <category><![CDATA[Ink Equipe]]></category>
+      <category><![CDATA[Gaspar]]></category>
+      <category><![CDATA[Gasparzinho]]></category>
+      <category><![CDATA[Mascote]]></category>
+      <category><![CDATA[Software Local]]></category>
+      <category><![CDATA[Transparência]]></category>
+      <category><![CDATA[Backup Local]]></category>
+      <category><![CDATA[Planos De Assinatura]]></category>
+      <category><![CDATA[Pequenos Negocios]]></category>
+      <enclosure url="https://retro.caracore.com.br/articles/assets/img/2027_10_07_article_152_01.png" length="3089475" type="image/png" />
+      <media:content url="https://retro.caracore.com.br/articles/assets/img/2027_10_07_article_152_01.png" medium="image" type="image/png" width="1792" height="1024">
+        <media:thumbnail url="https://retro.caracore.com.br/articles/assets/img/2027_10_07_article_152_01.png" width="1792" height="1024" />
+      </media:content>
+    </item>
 
     <item>
       <title><![CDATA[A casa tem três mascotes: como separar gavetas, linhas e portas para um não responder pelo outro]]></title>
