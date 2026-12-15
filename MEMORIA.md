@@ -1,11 +1,21 @@
----
-description: Memória do Retrô Cara Core — caracore-retro; retro.caracore.com.br; artigos LinkedIn por data
-alwaysApply: true
----
+# MEMÓRIA OPERACIONAL — Cara Core Retrô
 
-# Memória — caracore-retro (Artigos Retrô)
+> Registro datado do portal `caracore-retro` (retro.caracore.com.br): publicações verificadas, estado de cada artigo recente, histórico da esteira e do corte de automações. **Arquivo de registro, não de instrução** — as regras de operação estão em [`AGENTS.md`](AGENTS.md) e as cercas inegociáveis em [`GUARDRAILS.md`](GUARDRAILS.md).
 
-**Atualizado:** 2026-11-28
+> **Origem:** migrado em 15/12/2026 de `.cursor/rules/project-memory.mdc` (formato `.mdc` com frontmatter de IDE, removido). As seções de regra daquele arquivo — repositório e papel, relação com o ecossistema, convenção de artigos e catálogo, categorias visuais, ciclo de publicação e portão de CI/CD — passaram a viver no `AGENTS.md`. Nada foi apagado: o que era regra foi movido, o que era registro ficou.
+
+**Última atualização desta memória:** 2026-12-15
+
+## Desacoplamento de ferramenta — 15/12/2026
+
+- **O que havia:** instrução dividida em quatro casas — `.cursor/rules/project-memory.mdc`, `.agents/AGENTS.md` (roteiro de homologação em navegador), `.github/copilot-instructions.md` e `.github/agents/qa-homologacao.agent.md` (perfil `QA — Homologação do Site`). Uma ferramenta nova começava do zero.
+- **Onde está agora:** `AGENTS.md` (raiz) é o manual completo e neutro — 14 seções, 16.940 B; `GUARDRAILS.md` ganhou as seções 8 a 11 (arquivo aberto, proibições editoriais, superfície publicada × de trabalho, registro e verdade) e tem 6.917 B; `MEMORIA.md` é este registro — arquivo de memória, não de regra. O `.mdc` comitado media **211** linhas / **21** seções `##` (remedido em `git show HEAD:.cursor/rules/project-memory.mdc`); o arquivo que fatiei carregava por cima as correções do artigo 152 feitas nesta mesma passada, e o corte deu **22** seções: **16** de registro ficaram aqui, **6** de regra subiram para o manual.
+- **Prova de não-perda:** o script conferiu linha a linha — cada linha não-vazia do `.mdc` tinha de aparecer em `MEMORIA.md` ou no bloco de regras movido. Saíram **11** sem par, todas explicadas: o título e a linha «Atualizado:» (reescritos no cabeçalho novo), a linha do repo com `D:\dev\…` e os dois caminhos absolutos `D:\dev\caracore-site\docs\…` (trocados por referência de repositório), a frase «os 23 `docs/facebook/*.html`» (corrigida para **21**, recontado) e **5** títulos de seção reemitidos na junção.
+- **Contagens remendidas no lugar:** `docs/facebook/*.html` **23 → 21**; `pytest -q` **7 → 13** coletados; `test_blog.py` **357 → 363** PASSED — as duas últimas medidas nesta passada.
+- **Removido:** `.cursor/` e `.agents/` saíram do índice (`git rm`) e do disco; `.github/copilot-instructions.md` e `.github/agents/qa-homologacao.agent.md` ficaram como ponteiros de **3 linhas de texto** cada (5 e 8 linhas com cabeçalho e frontmatter), porque o GitHub só descobre instrução por esses caminhos fixos. `.gitignore` passou a nomear `__pycache__/` e `.pytest_cache/` (antes a segunda só sumia porque o pytest escreve `.gitignore` dentro dela) e documenta o efeito colateral do `*.txt` sobre os prompts.
+- **Portões nesta data, com o lote aplicado:** `tools/validate_site.py` → **963** verificações, APROVADO sem avisos, exit 0; `tools/validate_social_metadata.py` → **154** URLs / **152** BlogPosting / **154** WebPage, exit 0; `test_blog.py` → **363** PASSED e ALL ACTIVE BLOG FILES PASSED, exit 0; `git diff --check` → exit 0 no índice e na árvore. Higiene dos sete arquivos tocados: BOM **0**, CR **0**, U+FFFD **0**.
+- **Visibilidade, declarado:** o repositório é público e o `.mdc` já estava rastreado, então a memória não ganhou segredo nenhum — mas ganhou destaque: `AGENTS.md` e `MEMORIA.md` ficam na raiz e são a primeira coisa que um visitante lê. URN do autor, IDs de página e SHAs de bancada continuam sendo fatos públicos de superfície pública; chave nenhuma vive em arquivo — só nos secrets do GitHub.
+- **Fora deste lote:** nada foi comitado nem empurrado. Os ponteiros podem ser apagados por decisão do dono sem perder regra nenhuma.
 
 ## Facebook — automação cortada em 24/11/2026
 
@@ -14,7 +24,7 @@ alwaysApply: true
 - **Credencial e ambientes apagados:** `facebook` e `facebook-auto` deletados às 09h50, com o `FACEBOOK_PAGE_TOKEN` de cada um. Não há cópia local da chave. A cadência nunca estreou: o workflow tinha `total_count` de runs = 0, inclusive no gatilho das 06h de terça 24/11; não existem `a149` nem `a113`.
 - **Refs de reserva apagadas** às 09h48 (`a107`–`a112` e `a148`); os sete commits recriam-se pelos shas de `ARQUIVO_FACEBOOK.md` enquanto o `gc` não os coletar.
 - **Dentro da Meta, nada foi cancelado — e não precisava:** as sete campanhas já confirmadas (26/11, 01/12, 03/12, 08/12, 10/12, 15/12 e a reserva `a148`) **vão ser publicadas** nas datas próprias. Decisão do dono em 24/11/2026: publicar, só não mais por esta automação. Quem lança cada publicação em `facebook_publication_history.json` passa a ser o dono, à mão, com link e data reais.
-- **Preservar como registro, não como automação:** `facebook_publication_history.json` e os 23 `docs/facebook/*.html` + `sala-theme-facebook.css` (páginas do site; apagá-las quebra link).
+- **Preservar como registro, não como automação:** `facebook_publication_history.json` e os **21** `docs/facebook/*.html` (recontado em 15/12/2026; o registro dizia 23) + `sala-theme-facebook.css` (páginas do site; apagá-las quebra link).
 - **Regras antigas, textos removidos do `README.md` e desta regra, e medições da semana:** `ARQUIVO_FACEBOOK.md` na raiz do repo. Não executar nada desse texto: máquina morta.
 
 ## SEO publicado — 19/11/2026
@@ -24,48 +34,15 @@ alwaysApply: true
 - Os jobs pós-deploy do LinkedIn terminaram sem novas postagens; Facebook não foi acionado.
 - Registro completo do alinhamento entre os três sites: `caracore-site/docs/INDEXACAO_SEO.md`.
 
-## Repositório e papel
+## Artigos Recentes — Outubro/2027
 
-- **Repo:** `caracore-retro` (local: `D:\dev\caracore-retro` ou path correspondente)
-- **URL:** https://retro.caracore.com.br/
-- **Publicação:** GitHub Pages a partir de **`docs/`** via GitHub Actions (`.github/workflows/deploy.yml`)
-- **Função:** Acervo editorial LinkedIn — narrativa Bunker, produtos, formação; **não** é loja nem oficina
-- **Formato Visual:** Revista digital moderna focada em descoberta visual, capas 16:9, categorização temática e resumos
-
-## Relação com o ecossistema
-
-- **Iniciar tarefa:** `D:\dev\caracore-site\docs\INICIAR_NOVA_TAREFA.md`
-- **Índice ecossistema:** `D:\dev\caracore-site\docs\ECOSYSTEM_MEMORIA.md`
-- **Matriz:** https://www.caracore.com.br/ · portfólio · CTAs para lojas
-- **Sala / campanhas:** https://tools.caracore.com.br/sala/ (repo `caracore-site` / `caracore-mkt`)
-- **Wiki:** https://wiki.caracore.com.br/
-
-## Convenção de artigos e catálogo
-
-| Item | Padrão |
-|------|--------|
-| HTML do Artigo | `docs/articles/YYYY_MM_DD_article_NN.html` (com `<main class="container">` e `<h1>` único) |
-| Imagem de Capa | `docs/articles/assets/img/YYYY_MM_DD_article_NN_01.png` |
-| Prompt IA | `docs/articles/assets/prompts/YYYY_MM_DD_article_NN.txt` (16:9 paisagem quando capa) |
-| Índice (Revista) | `docs/index.html` (Hero em destaque, cards 16:9, tags, data e `data-summary`) |
-| CSS Editorial | `docs/assets/css/editorial.css` (grade responsiva 3/2/1 colunas, paleta Bunker/Retrô) |
-| JS de Decoração | `docs/assets/js/editorial-index.js` (enriquecimento visual dinâmico e categorias) |
-| RSS 2.0 | `docs/feed.xml` (gerado/validado com capas, enclosures, Media RSS e categorias via `tools/generate_feed.py`) |
-
-- **Tempo de leitura:** bloco `.note` (~8 min nos artigos técnicos recentes)
-- **Estilo dos artigos:** `assets/css/articles.css` + `temporada-i.css` · `quote-box`, `insight`, `note`
-- **Capa no artigo:** `<picture class="article-hero">` — `<source type="image/webp" media="(max-width: 680px)" srcset="..._01_720.webp">`, `<source type="image/webp" srcset="..._01_1600.webp">` e `<img src="..._01.png">` de reserva. Os 151 artigos usam este padrão; nenhum usa `<img>` com `float:right` (recontado em 28/11/2026: 150 `<picture class="article-hero">`, 0 `float:right`; recontado em 03/12/2026: 151, 0)
-- **Prompt IA:** gerar PNG 16:9; exibir inline no frame acima; `og:image`, `twitter:image` e RSS usam o mesmo PNG
-- **Total de artigos:** 151 artigos catalogados (2024–2027; mantendo visíveis artigos do calendário editorial futuro)
-
-## Categorias Visuais da Revista
-
-1. **PDV:** varejo, automação comercial, balcão, caixas offline-first, terminal de venda, Java 25 e Rust.
-2. **Identidade Digital:** segurança, autenticação, OIDC, OAuth 2.1, PKCE, credenciais descentralizadas, Área 51.
-3. **Roadmap:** planejamento, governança, direção estratégica, FinOps, portfólio, logística.
-4. **Circuito:** educação técnica, formação profissional, oficinas práticas, lógica, Python.
-5. **Mineração e ETE:** química industrial, processos, tratamento de efluentes, terras raras, Minerador 4.0.
-6. *(Fallback)* **Tecnologia:** engenharia de software geral, ferramentas, infraestrutura.
+### Artigo 152 (07/10/2027) — A etiqueta e a plaina
+- **Ficheiro:** `2027_10_07_article_152.html`
+- **Tema:** parecer de estado de três produtos pequenos, com a régua da casa (**estado antes do adjetivo**: publicado / recém-saído / em lançamento com data / em obra). Corrigida em 15/12/2026 após o laudo do Retro Validator, em dois pontos. (1) **Nomenclatura** — vale a convenção dos repositórios: **Gaspar** é o programa do computador (`caracore-mascote`, Python/Tkinter; 1.7.4 publicado, 2.0.0 na bancada) e é nele que mora o fantasma verde-limão da tela; **Gasparzinho** é o aplicativo do celular (`caracore-gasparzinho`, pacote 2.0 fora do rascunho em 13/12/2026). Título, h1, card do índice, feed e post deixaram de chamar o mascote de Gasparzinho; o artigo 151 já usava os dois nomes nesses papéis, então não há colisão a alinhar. (2) **Frente do Ink** — a 2.2.1 está publicada desde 04/11/2026 e já carrega equipe: a tela de usuários com perfis e a mensageria de WhatsApp/Telegram entraram na **2.2.0** (`CHANGELOG.md:56` da oficina, mesma data), assim como o aviso de backup velho na tela de restauração. A fileira em movimento tem número e data públicos: **2.3.0**, prevista para **29/01/2027** na página do produto (`docs/download.html:172`), e **Ink Equipe** é o **plano de assinatura** que chega com ela, cobrado por estabelecimento (`docs/download.html:54` e `:206`; `docs/index.html:273` mostra a coluna com a etiqueta «Pré-lançamento»). Saiu do texto a frase «nada virou cronograma público, nem número novo, nem data» — era falsa contra a vitrine pública do próprio Ink. Continua dentro da oficina, sem virar anúncio: a sequência das frentes depois da 2.3.0, IDs de migração e de risco, placar de portão e o que o cartão descreve como escopo (**0** ocorrências de `V27`–`V33`, `RK-`, `R$` e de contagem de verificações no artigo). No Gaspar, a janela flutuante como utilitário de tela — 220 px de lado, opacidade padrão 82 % regulável de 50 a 100, esmaece para 12 % perto do cursor, deixa o mouse atravessar, cede lugar em tela cheia a cada 1,5 s. Zero `<code>` na prosa (**45** `<strong>` no ficheiro, **41** no corpo entre o `<h1>` e «Contato e Links»), sem preço, sem antecipar o cartão. Rótulo **`~12 minutos`** pela régua da casa, remedido nesta passada: **2.323** palavras ÷ 200 = 11,62 (medido no `<h1>` → «Contato e Links», tags virando espaço e `split()` — o mesmo instrumento que dá 10,15 no 151, 6,24 no 150 e 7,39 no 149; o rótulo anterior, `~10 minutos`, envelheceu com o acréscimo da seção do Ink). Estreiam no acervo: a palavra «plaina» e o verbo «esmaecer» na forma «esmaece» — **0** ocorrências nos outros 151 arquivos (medido em `docs/articles/*.html`).
+- **Estado honesto:** medido em **15/12/2026** nesta passada. **Ink** — `caracore-ink` ponta local `d3724b8` (15/12 09:34, **5** commits de outra mão na frente do remoto `9b92714f` de 09/12 16:13Z, **0** sujos), **12** etiquetas e **0** apontando para o HEAD, **75** commits desde a `v2.2.1` (etiqueta de 04/11/2026); o que se baixa é `v2.2.1` — release **não-rascunho** da loja `caracore-ink-releases` (ponta `aa5489a` == remoto, **15** etiquetas) publicada 04/11/2026 21:07Z com **9** ativos: `AgendaInk-2.2.1-windows-setup.exe`, `AgendaInk-2.2.1-windows.zip`, `agenda-ink-2.2.1-linux.deb`, quatro arquivos de conferência e dois manifestos. A equipe é fato de pacote publicado, não de bancada: `CHANGELOG.md:56` (2.2.0, 04/11/2026) grafa «Usuários da equipe com perfis (migração `V26`, tabela `app_users`)», a aba Config → Usuários e perfis só para administrador, os perfis **Agenda** e **Financeiro**, a jornada de 4 passos de WhatsApp/Telegram na aba Usuário e o aviso da tela de restauração sobre dossiê antigo. A frente de vocabulário por ofício está em `agenda-java/src/main/java/br/com/caracore/ink/agenda/view/ui/NicheTerminology.java:50-51` (`TATTOO` → «sessão», `DENTAL` → «consulta»); a de levar o histórico para outra máquina é o commit `252fa8a` (`P1.13 restaura em maquina nova`). O que é anúncio público do produto, e por isso entra no texto: `docs/download.html:172` («A próxima atualização do Desktop (2.3.0) está prevista para 29/01/2027; até lá o download é o v2.2.1») e `:206` (Ink Equipe, assinatura mensal por estabelecimento). O recorte técnico dessa release — faixa de schema `V27`–`V33`, `RK-29`/`RK-30`/`RK-31`, portão `774/859` — ficou na oficina. **Gaspar** (o computador) — `caracore-mascote` ponta `1424dd8` (14/12 17:52, igual ao remoto, **0** sujos), **13** etiquetas e **0** apontando para o HEAD; desktop publicado `gaspar-v1.7.4` (13/11/2026, não-rascunho) com `GasparSetup-1.7.4.exe`, `gaspar_1.7.4_amd64.deb`, `Gaspar-1.7.4-amd64.AppImage`, `latest.json` e `SHA256SUMS.txt`; `gaspar/__init__.py:9` traz `__version__ = "2.0.0"` sem etiqueta — bancada, não pacote. A alegação «projeto de uma linguagem só» foi medida: **0** arquivos `.java`/`.ts`/`.tsx`/`package.json` rastreados e **73** `.py`. **Gasparzinho** (o celular) — o aplicativo mora em `caracore-gasparzinho` e os pacotes na loja do irmão: `android-v2.0` está `draft: false` / `prerelease: false` desde **13/12/2026 18:47:09Z** com 4 ativos (`.apk`, `.aab`, `CERT-FINGERPRINT-gaspar.txt`, `SHA256SUMS.txt`). Resíduo declarado e não corrigido: `caracore-gasparzinho/docs/arquivo-de-versoes-android.md:15` ainda lista o 2.0 como «rascunho, não publicada». Constantes da janela, todas lidas no fonte: `gaspar/overlay.py:20` `SIDE = 220`, `:24` `CURSOR_ALPHA = 0.12`, `:25` `FULLSCREEN_POLL_MS = 1500`, `:34` `opacity: float = 0.82`, `:~541` `WS_EX_TRANSPARENT | WS_EX_NOACTIVATE` no Windows, `:570` `_init_x11_shape` no Linux, `:159`/`:183` `_work_area`/`_corner_positions` (SPI_GETWORKAREA, logo a barra de tarefas); o intervalo 50–100 é o do controle (`gaspar/app.py:633-634` `from_=50, to=100`) e a mesma faixa está no persisted clamp (`gaspar/config.py:103`).
+- **Capa:** `2027_10_07_article_152_01.png` (1792×1024, 3.089.475 B, sha256 `93f2eebcce3696ae…deaa4fc31`) + responsivos `_01_720.webp` (719×411, 43.334 B) e `_01_1600.webp` (1599×914, 162.906 B) + prompt `assets/prompts/2027_10_07_article_152.txt`. Cena: oficina com a prateleira do «pronto» à esquerda (caixa selada, cartão em branco) e a bancada do «em obra» à direita (organizador de quatro compartimentos a cadeado, plaina, serrote, rolo de cabo), grade vazia no tubo, fantasminha translúcido no canto superior direito e cursor no inferior direito. O `alt` foi corrigido depois de ver o PNG renderizado: a seta do cursor está no canto **inferior** direito da tela, não ao lado do fantasma, e há teclado à frente do monitor — três ocorrências do texto descritivo (og:image:alt, `<img>`, prompt) ajustadas no lugar.
+- **LinkedIn (outubro/2027):** artefato `docs/linkedin/2027_10_07_linkedin_etiqueta_plaina.html` + a linha de agenda em `docs/linkedin/linkedin.html` (bloco «Outubro 2027 — Artigo 152 · A etiqueta e a plaina (Ink Agenda, 2.3.0 e Gaspar)», com a nota `sala-quiet` refeita para as quatro fileiras de estado). Corpo do post medido no instrumento da casa: **2.878** caracteres com CRLF duplo entre os 8 parágrafos (**2.864** com LF); com as cinco hashtags coladas no fim, **2.969** contra o teto de 3.000 — sobram **31** (**46** com LF). Histórico no mesmo instrumento: 3.718 na primeira versão, 2.888 depois do enxugamento, 2.882 na passada do «Ink Agenda equipe + Gasparzinho», **2.878** nesta — os fatos novos (2.2.0 como pacote da equipe, 2.3.0 com data pública, Ink Equipe como plano, Gaspar × Gasparzinho nos papéis reais) foram pagos com corte nos parágrafos 2, 3, 4, 5, 6 e 7. Os blocos «Tom», «Estado honesto», «Divergência conhecida», «Onde entra a linha dos **três** produtos» e «Gate antes de publicar» foram reescritos com as mesmas fontes; saiu a nota de colisão de nome, que era efeito do erro de nomenclatura e não do acervo.
+- **Ponteiro de portfólio:** o artigo olha para dentro de duas gavetas da casa que o artigo 151 arrumou; continua valendo o que a matriz publica — Ink 2.2.1 e Gaspar 1.7.4 no ar, o CSO com Freeze M1 em 28/11/2026 e nada deste texto move etiqueta, `latest.json` ou cartão de preço.
 
 ## Artigos Recentes — Setembro/2027
 
@@ -177,22 +154,6 @@ alwaysApply: true
 - **Artigo 94 (18/07/2026):** *Quando a Escola Ganha uma Pista* (`2026_07_18_article_94.html`). Circuito Ferradura, oficina prática escolar de 40 horas e 6 fases, usando o ábaco romano como máquina de estado física antes de programar em Python.
 - **Artigo 93 (11/07/2026):** *A Picareta Digital no Chão do Lab* (`2026_07_11_article_93.html`). O simulador local desktop do Minerador 4.0, ensinando purificação de Neodímio a partir de Monazita e calculando pontuações de sustentabilidade via Python.
 - **Artigo 92 (04/07/2026):** *Ouro, Prata e Silício* (`2026_07_04_article_92.html`). Lançamento do Minerador 4.0 em Campo Largo (Parque Newton Puppi). As três metáforas da matéria e o lastro físico na tecnologia.
-
-## Ao publicar artigo novo
-
-1. Criar HTML do artigo em `docs/articles/` com `<main class="container">`, `<h1>` único, canonical e `<meta name="description">`.
-2. Adicionar entrada em `docs/index.html` com `data-tags`, data legível e `data-summary` alinhado à meta description.
-3. Gerar imagem de capa PNG 16:9 em `docs/articles/assets/img/YYYY_MM_DD_article_NN_01.png` e prompt em `docs/articles/assets/prompts/`.
-4. Executar `python tools/generate_feed.py` para regenerar `docs/feed.xml` com as novas capas, dimensões, enclosures e categorias.
-5. Executar `python tools/validate_site.py` para validar 100% das integridades (deve passar sem falhas ou avisos).
-6. Executar `python test_blog.py` para conferir conformidade semântica e offline-first.
-7. Atualizar contagem de artigos neste arquivo e no `README.md`.
-8. Mencionar produto/versão alinhados a `ECOSYSTEM_LOJAS.txt` (matriz).
-
-## Portão de CI/CD e Homologação
-
-- Pipeline GitHub Actions em `.github/workflows/deploy.yml`: o job `deploy` só roda se o job `validate` passar integralmente.
-- Agente compartilhado de homologação em `.github/agents/qa-homologacao.agent.md` para inspeção visual, responsiva e de acessibilidade via navegador.
 
 ## Integração LinkedIn — publicação automática (registrado em 10/11/2026)
 

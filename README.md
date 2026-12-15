@@ -1,14 +1,30 @@
 # Artigos Retrô — Cara Core Informática
 
-Portal e acervo de artigos publicados no LinkedIn pela Cara Core Informática. Uma coleção de 151 artigos organizados por data, com foco em inovação, engenharia de software, arquitetura, negócios, estratégia e produtos do ecossistema Cara Core.
+Portal e acervo de artigos publicados no LinkedIn pela Cara Core Informática. Uma coleção de 152 artigos organizados por data, com foco em inovação, engenharia de software, arquitetura, negócios, estratégia e produtos do ecossistema Cara Core.
+
+## 🤖 Como este repositório se explica para qualquer agente
+
+O portal é mantido por ferramentas de IA diferentes, então a instrução **não mora em pasta de IDE**. Vive em três arquivos abertos, na raiz, em Markdown puro:
+
+| Arquivo | Papel | Quem lê |
+|---|---|---|
+| **[`AGENTS.md`](AGENTS.md)** | manual de operação: mapa do repositório, estrutura de artigo, voz e prosa, ciclo de publicação, portões, esteira, roteiro de homologação | qualquer agente ou ser humano |
+| **[`GUARDRAILS.md`](GUARDRAILS.md)** | a cerca: o que nunca se faz, mesmo com tudo verde | qualquer agente ou ser humano |
+| **[`MEMORIA.md`](MEMORIA.md)** | registro datado do que já foi medido e publicado — histórico, não instrução | quem precisa do contexto anterior |
+
+Não há regra em `.cursor/`, `.qoder/`, `.cline/`, `.windsurf/`, `.roo/` ou `.agents/`. Sobraram apenas dois ponteiros de descoberta automática do GitHub — [`.github/copilot-instructions.md`](.github/copilot-instructions.md) e [`.github/agents/qa-homologacao.agent.md`](.github/agents/qa-homologacao.agent.md) — cada um com três linhas mandando ler o `AGENTS.md`. Nenhum conteúdo vive ali. Mudar uma regra é mudar o `AGENTS.md`; uma entrada só vale para todas as ferramentas.
 
 ## 📋 Estrutura
 
+- **Raiz** — arquivos de trabalho e registro, que **não** são página e não aparecem no site
+  - `AGENTS.md` (manual de operação) · `GUARDRAILS.md` (cerca) · `MEMORIA.md` (registro datado)
+  - `README.md` · `ARQUIVO_FACEBOOK.md` · ledgers JSON da publicação
+  - `tools/` (geradores e validadores) · `test_blog.py` e `test_publish_linkedin_schedule.py`
 - **`docs/`** — Pasta publicada pelo GitHub Pages
   - **`index.html`** — Página principal com listagem completa e filtros de busca
   - **`feed.xml`** — Feed RSS para inscrição e distribuição
 
-  - **`docs/articles/`** — Diretório contendo todos os 151 artigos HTML
+  - **`docs/articles/`** — Diretório contendo todos os 152 artigos HTML
   - Convenção de nomenclatura: `YYYY_MM_DD_article_(NN).html` (ex.: `2026_05_23_article_86.html`)
   - Data no nome = data de publicação no calendário estratégico
   - O nome das imagens acompanha o nome do artigo: `YYYY_MM_DD_article_NN_01.png`, `YYYY_MM_DD_article_NN_02.png` etc.
@@ -39,11 +55,11 @@ Use a barra de busca em `docs/index.html` para filtrar por tema, tecnologia, pro
 
 ## 📊 Conteúdo
 
-**Total**: 151 artigos (01 a 151)
-- **Período**: Fevereiro 2024 — Setembro 2027
+**Total**: 152 artigos (01 a 152)
+- **Período**: Fevereiro 2024 — Outubro 2027
 - **Calendário público**: artigos futuros permanecem visíveis no índice e no RSS, conforme o planejamento editorial
 - **Cobertura**: Publicações regulares semanais
-- **Divisão temporal**: 32 artigos em 2024, 33 em 2025, 51 em 2026, 35 em 2027
+- **Divisão temporal**: 32 artigos em 2024, 33 em 2025, 51 em 2026, 36 em 2027
 
 ## 🧭 Ciclo Editorial 2026-2027
 
@@ -69,7 +85,7 @@ Os artigos foram revisados para manter leitura objetiva, com foco em aplicação
 - A máquina que existia (workflows, módulos de envio, 17 arquivos de fila e os ambientes `facebook` e `facebook-auto` com a chave de acesso) foi removida em 24/11/2026. As regras antigas, a lista do que foi cortado e a medição da última semana estão em [`ARQUIVO_FACEBOOK.md`](ARQUIVO_FACEBOOK.md) — isso é registro, não instrução.
 - **As sete campanhas que a Meta já tinha confirmado antes do corte vão ser publicadas** nas datas próprias: 26/11, 01/12, 03/12, 08/12, 10/12, 15/12 e a que estava reservada como `a148`. Elas já estavam agendadas lá dentro, e o corte tirou daqui só a máquina que as enviou. Nada foi cancelado, e nada precisava ser.
 - **Quem lança a publicação no histórico passa a ser você**, à mão: quando o post aparecer na Página, anote em `facebook_publication_history.json` o link e a data reais. A esteira não faz mais isso por ninguém.
-- **Ficaram como registro histórico:** `facebook_publication_history.json` (publicações conferidas) e as 23 páginas `docs/facebook/*.html`. Não movem nenhuma automação e não devem ser apagados — fazem parte do acervo do site.
+- **Ficaram como registro histórico:** `facebook_publication_history.json` (publicações conferidas) e as 21 páginas `docs/facebook/*.html` (recontado em 15/12/2026; o texto dizia 23). Não movem nenhuma automação e não devem ser apagados — fazem parte do acervo do site.
 - A tabela completa de datas, as evidências e os cuidados para retomar aquela campanha estão em [`caracore-site/docs/ECOSYSTEM_MEMORIA.md`](../caracore-site/docs/ECOSYSTEM_MEMORIA.md), na seção “Campanha Facebook do Retrô” — texto anterior ao corte.
 
 ### LinkedIn — automação em funcionamento
@@ -104,18 +120,21 @@ Cada artigo contém:
 
 ## ✅ Validação
 
-Antes de publicar alterações editoriais relevantes:
+Os quatro portões obrigatórios, com a saída esperada de cada um, estão na seção 9 do [`AGENTS.md`](AGENTS.md). Em resumo:
 
 - Executar `python tools/validate_site.py` para conferir cards, resumos, capas, categorias, ordem/datas do RSS, breakpoints declarados, recursos servidos por HTTP local, landmarks dos artigos e a suíte de integridade
+- Executar `python tools/validate_social_metadata.py` para conferir o contrato de metadados, o canonical e o JSON-LD de todas as URLs
+- Executar `python test_blog.py` para a suíte offline-first: caminhos relativos, semântica e ausência de carga externa
+- Executar `git diff --check` no lote, além da higiene de arquivo (UTF-8 sem BOM, zero CR, zero caractere de reposição)
 - Executar `python tools/generate_responsive_images.py` ao adicionar ou atualizar imagens de artigos; gera variantes WebP para imagens 01, 02, 03 etc. e atualiza os elementos `<picture>`
 - Para sincronizar ou regenerar o feed RSS padronizado com metadados visuais, categorias e enclosures: `python tools/generate_feed.py`
-- Para testar um preview já iniciado ou uma URL publicada, executar `python tools/validate_site.py --url http://127.0.0.1:8766/`
+- Para testar um preview já iniciado ou uma URL publicada, executar `python tools/validate_site.py --url http://127.0.0.1:8766/` (ou `https://retro.caracore.com.br/`)
 - Conferir se `docs/index.html` e `docs/feed.xml` apontam para os artigos corretos
 - Conferir se `og:image`, `twitter:image` e `<img>` usam a mesma capa local `YYYY_MM_DD_article_NN_01.png`
-- Manter prompts em `docs/articles/assets/prompts/` ou pastas associadas
+- Manter prompts em `docs/articles/assets/prompts/` ou pastas associadas — e saber que o `*.txt` do `.gitignore` deixa esses registros fora do Git
 - Validar XML do `feed.xml`
 
-O validador não substitui homologação visual e funcional em navegador: confirme também a renderização responsiva, a operação dos filtros e a acessibilidade por teclado.
+O validador não substitui homologação visual e funcional em navegador: confirme também a renderização responsiva, a operação dos filtros e a acessibilidade por teclado. O roteiro dessa checagem, área por área, é a seção 12 do [`AGENTS.md`](AGENTS.md).
 
 ## 📖 Licença
 
@@ -123,5 +142,5 @@ Conteúdo © Cara Core Informática. Consulte o arquivo `LICENSE` para mais info
 
 ---
 
-**Última atualização**: Julho 2027
+**Última atualização**: Outubro 2027
 **Manutenção**: [GitHub Repository](https://github.com/chmulato/caracore-retro)

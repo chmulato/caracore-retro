@@ -1,3 +1,11 @@
+# Registros de texto: o acervo publicado vive em .html, os .txt sao de bancada.
+# Excecao obrigatoria: o robots.txt do site.
+# Efeito colateral conhecido: os prompts em docs/articles/assets/prompts/*.txt
+# ficam fora do Git. Corrigir isso e decisao do dono (ver AGENTS.md, secao 13).
 *.txt
 !/docs/robots.txt
+
+# Blocos de compilacao e cache de teste (so ruido na arvore de trabalho).
 *.pyc
+__pycache__/
+.pytest_cache/
