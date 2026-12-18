@@ -65,7 +65,7 @@ def title(source: str, home: bool) -> str:
         return "Artigos Retrô — Cara Core Informática"
     match = H1.search(source) or TITLE.search(source)
     result = clean(match.group(1)) if match else SITE_NAME
-    return re.sub(r"\s+[|—-]\s+(Cara Core|Cara Core Informática)$", "", result).strip()
+    return re.sub(r"\s+[|—-]\s+(Cara Core|Cara Core Informática|Caracol Lab)$", "", result).strip()
 
 
 def description(source: str, heading: str, home: bool) -> str:
